@@ -9,4 +9,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          unzip -o app.zip
+          npm i -g cordova
+          cordova platform add android
+          cordova build android --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abdulsalam-APK
+          path: platforms/android/app/build/outputs/apk/debug/*.apk
