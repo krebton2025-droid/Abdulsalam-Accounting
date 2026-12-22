@@ -13,11 +13,11 @@ jobs:
         with:
           node-version: '20'
       - run: |
-          unzip -o app11.zip
+          unzip -o calc2.zip
           npm i -g cordova
           cordova platform add android
           cordova build android --debug
       - uses: actions/upload-artifact@v4
         with:
-          name: Abdulsalam-APK-V11
+          name: Calculator-APK-V2
           path: platforms/android/app/build/outputs/apk/debug/*.apk
