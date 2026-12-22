@@ -19,5 +19,5 @@ jobs:
           cordova build android --debug
       - uses: actions/upload-artifact@v4
         with:
-          name: Calculator-APK-V2
+          name: unzip -o vault2.zip
           path: platforms/android/app/build/outputs/apk/debug/*.apk
